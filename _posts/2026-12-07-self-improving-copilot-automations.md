@@ -117,6 +117,7 @@ If you have access to the **Copilot app**, creating cloud automations is straigh
 
 You can use a prompt similar to the following to create such an automation group:
 
+{% include codeHeader.html %}
 ```text
 I want to create a shared cloud self-improving automation group for
 building new features in my repo.
@@ -136,6 +137,18 @@ Learn from those human review comments only.
 Look at the repository and propose the group, including its prompts,
 triggers, tools, and shared artifacts. Don't start a run yet.
 ```
+
+<script>
+document.querySelectorAll('.code-header .copy-code-button').forEach(function (button) {
+  var block = button.closest('.code-header').nextElementSibling;
+  button.addEventListener('click', function () {
+    navigator.clipboard.writeText(block.querySelector('code').innerText.trim()).then(function () {
+      button.innerText = 'Copied!';
+      setTimeout(function () { button.innerText = 'Copy code'; }, 2000);
+    });
+  });
+});
+</script>
 
 <!-- Screenshot: app-prompt.png - creation prompt in the Copilot app.
 ![Creating an automation group with Copilot](/assets/images/2026-12-07-self-improving-copilot-automations/app-prompt.png "Creating an automation group with Copilot")
