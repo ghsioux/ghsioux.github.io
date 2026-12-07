@@ -162,7 +162,7 @@ In my repository, I can then access the automation group from the **Agents** tab
 
 ![The Feature delivery group in the repository's Agents tab, with its description and two shared automations: Review and improve implementation, and Feature implementer](/assets/images/2026-12-07-self-improving-copilot-automations/automation-group.png "The shared cloud automation group")
 
-If I click on one of the automations, I can see more details, such as its prompt, its triggers, and its AI credit usage. Each automation also has its own tools, model, and [AI credit limits](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations#controlling-costs-with-ai-credits-limits) in its configuration:
+If I click on one of the automations, I can see more details, such as its prompt, its triggers, and its AI credit usage. Each automation also has its own tools, model, and [AI credit limits](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations#controlling-costs-with-ai-credits-limits) in its configuration (feel free to click the `Edit` button to see all the available options):
 
 ![The Feature implementer automation page, showing its Issue labeled trigger, its instructions, its AI credit usage, and its recent runs](/assets/images/2026-12-07-self-improving-copilot-automations/feature-implementer.png "The feature implementer automation")
 
@@ -186,7 +186,7 @@ After a few minutes, the run opened a pull request:
 
 ![Pull request "Add alphabetical sorting to the product catalog" opened by Copilot, with passing checks awaiting human review](/assets/images/2026-12-07-self-improving-copilot-automations/feature-pull-request.png "Pull request opened by Copilot")
 
-So far, we've seen how the worker automation is created and what kind of outcome it delivers: here, a pull request in my repository.
+So far, we've created the group and its automations, and watched the worker do its job: here, delivering a pull request in my repository.
 
 ### 3.3 - Closing the Loop
 
@@ -196,7 +196,7 @@ Across these PRs, imagine human reviewers often flag the same gaps: missing keyb
 
 ![Two human review comments on the PR: one asks whether the change was checked in dark mode, the other whether it works on a 320px screen](/assets/images/2026-12-07-self-improving-copilot-automations/review-comments.png "Human review comments on a feature PR")
 
-For instance, here's what the review learner proposed on its last scheduled run:
+Here's a run of the review learner: it saved its assessment in the group's shared storage and submitted a proposal to update the worker's prompt for human review:
 
 ![The Review and improve implementation run: it saved an assessment and submitted one pending prompt-update proposal for human review](/assets/images/2026-12-07-self-improving-copilot-automations/review-learner-run.png "Review and improve implementation run")
 
@@ -234,22 +234,18 @@ And here is the resulting proposal on the documentation writer, which turns that
 
 ![The proposal diff on the Confluence documentation writer prompt, adding an instruction to keep each numbered usage step focused on one user action](/assets/images/2026-12-07-self-improving-copilot-automations/confluence-proposal.png "The improvement proposal based on the Confluence comment")
 
+More generally, anything Copilot can reach, through its built-in tools or MCP servers, can serve as feedback: support tickets, community discussions, chat threads, etc. It's up to you to give the automations access to those sources, and to tell Copilot which feedback to learn from when you create the automation group (e.g. in your prompt to the Copilot app).
+
 **The pattern stays the same. Only the feedback source and the place where the outcome lives change.**
 
-## 5 - From One Dojo to Many
+## 5 - From One Dojo to Enterprise Scale
 
 We've seen how an automation can turn feedback into better prompts, tools, and triggers. But the journey doesn't stop there.
 
-For another take on learning from experience, explore [**Copilot Dreaming**](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/prompting-and-context/copilot-dreaming). It maintains memories and repository guidance using eligible sessions and PR review feedback. Memories can change automatically, while checked-in instruction and skill changes are proposed through PRs.
+For another take on learning from experience, explore [**Copilot Dreaming**](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/prompting-and-context/copilot-dreaming). It maintains memories and repository guidance using eligible agent sessions and PR review feedback. Memories can change automatically, while checked-in instruction and skill changes are proposed through PRs.
 
-Now, what happens when one repository's dojo becomes a whole organization of agents? That's another story, for another tale to come. But for those who want a sneak peek, take a look at [**Central Agentic Ops (CAO)**](https://githubnext.github.io/gh-cao/) from GitHub Next.
+Now, what happens when one dojo becomes hundreds of agents across your enterprise, and you need to monitor and govern them all? That's another story, for another tale to come. But for those who want a sneak peek, take a look at [**Central Agentic Ops (CAO)**](https://githubnext.github.io/gh-cao/) from GitHub Next.
 
 And remember, shinobi: automate what Copilot does, but never automate your learning or your critical thinking. The path to the summit is long, and only from there can you look down on the clouds below.
 
 Gasshō 🙏
-
-#### Additional Readings
-
-- [Copilot Automations now learn from outcomes and self-improve](https://blog.github.com/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve/)
-- [About Copilot automations](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations)
-- [Creating automations with Copilot cloud agent](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations)
