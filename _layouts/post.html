@@ -43,5 +43,85 @@ layout: default
 </section>
 {% include disqus.html %}
 
+{% if page.mermaid %}
+<style>
+  .mermaid foreignObject,
+  .mermaid foreignObject * {
+    background-color: transparent !important;
+  }
+
+  .mermaid .edgeLabel p {
+    background-color: #f6f8fa !important;
+    color: #24292f !important;
+  }
+
+  .mermaid .edgeLabel foreignObject > div {
+    white-space: nowrap !important;
+    max-width: none !important;
+    width: auto !important;
+    display: table-cell !important;
+  }
+
+  /* Loop-back edges are drawn as <-.-> in Mermaid to keep the layout; show only the start arrowhead. */
+  .mermaid path[id$="loopback"] {
+    marker-end: none !important;
+  }
+
+  .mermaid svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  .mermaid .flowchart-link {
+    stroke: #57606a !important;
+    stroke-width: 2.5px !important;
+  }
+
+  .mermaid marker path {
+    fill: #57606a !important;
+    stroke: #57606a !important;
+  }
+
+  html[data-theme="dark"] .mermaid .flowchart-link {
+    stroke: #808080 !important;
+  }
+
+  html[data-theme="dark"] .mermaid marker path {
+    fill: #808080 !important;
+    stroke: #808080 !important;
+  }
+</style>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs';
+
+  const diagrams = Array.from(document.querySelectorAll('code.language-mermaid, .language-mermaid code'), (code) => {
+    const diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = code.textContent;
+    (code.closest('.highlighter-rouge') || code.closest('pre')).replaceWith(diagram);
+    return diagram;
+  });
+
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral', themeVariables: { fontSize: '18px' }, securityLevel: 'strict' });
+  await mermaid.run({ nodes: diagrams });
+
+  /* Bend loop-back edges downward so they read as a return path, and move their label onto the curve. */
+  for (const path of document.querySelectorAll('.mermaid path[id$="loopback"]')) {
+    const svg = path.ownerSVGElement;
+    const start = path.getPointAtLength(0);
+    const end = path.getPointAtLength(path.getTotalLength());
+    const bulge = 55;
+    path.setAttribute('d', `M${start.x},${start.y} C${start.x + 80},${start.y + bulge} ${end.x - 80},${end.y + bulge} ${end.x},${end.y}`);
+    const label = svg.querySelector('.label[data-id$="loopback"]')?.closest('g.edgeLabel');
+    const shift = bulge * 0.75 + (label ? label.getBBox().height / 2 + 6 : 0);
+    if (label) {
+      label.setAttribute('transform', label.getAttribute('transform').replace(/translate\(([^,]+),\s*([^)]+)\)/, (m, x, y) => `translate(${x}, ${+y + shift})`));
+    }
+    const box = svg.viewBox.baseVal;
+    svg.setAttribute('viewBox', `${box.x} ${box.y} ${box.width} ${Math.max(box.height, start.y + shift + (label ? label.getBBox().height / 2 : 0) + 8 - box.y)}`);
+  }
+</script>
+{% endif %}
+
 <!--script src="/assets/js/copyButton.js"></script>
 <script src="/assets/js/copyCode.js"></script-->
