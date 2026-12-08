@@ -35,6 +35,74 @@ layout: default
   });
 </script>
 
+<style>
+  section.post img:not(a img) { cursor: zoom-in; }
+  .image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(3px);
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .image-lightbox.is-open { opacity: 1; }
+  .image-lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transform: scale(0.96);
+    transition: transform 0.2s ease;
+  }
+  .image-lightbox.is-open img { transform: scale(1); }
+</style>
+
+<script>
+  /* Click a post image to view it at full size over a faded backdrop; click again or press Esc to close. */
+  (function () {
+    var overlay = null;
+
+    function close() {
+      if (!overlay) return;
+      var current = overlay;
+      overlay = null;
+      current.classList.remove('is-open');
+      document.removeEventListener('keydown', onKey);
+      setTimeout(function () { current.remove(); }, 200);
+    }
+
+    function onKey(event) {
+      if (event.key === 'Escape') close();
+    }
+
+    document.querySelectorAll('section.post img').forEach(function (img) {
+      if (img.closest('a')) return;
+      img.addEventListener('click', function () {
+        overlay = document.createElement('div');
+        overlay.className = 'image-lightbox';
+        var large = document.createElement('img');
+        large.src = img.currentSrc || img.src;
+        large.alt = img.alt;
+        overlay.appendChild(large);
+        overlay.addEventListener('click', close);
+        document.body.appendChild(overlay);
+        document.addEventListener('keydown', onKey);
+        requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+      });
+    });
+  })();
+</script>
+
 <section>
 
   <nav class="post-nav">
