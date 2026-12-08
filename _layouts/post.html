@@ -24,6 +24,17 @@ layout: default
   {{ content }}
 </section>
 
+<script>
+  /* Open every link in a new tab, except jumps within the current page (TOC, heading anchors). */
+  document.querySelectorAll('section.post a[href]').forEach(function (link) {
+    var samePage = link.origin === window.location.origin && link.pathname === window.location.pathname;
+    if (!samePage) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+  });
+</script>
+
 <section>
 
   <nav class="post-nav">
