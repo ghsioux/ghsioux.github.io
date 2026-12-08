@@ -65,13 +65,35 @@ layout: default
     transition: transform 0.2s ease;
   }
   .image-lightbox.is-open img { transform: scale(1); }
+  section.post .mermaid { cursor: zoom-in; }
+  .image-lightbox .lightbox-diagram {
+    width: min(100%, 1100px);
+    max-height: 100%;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: var(--code-bg-color);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transform: scale(0.96);
+    transition: transform 0.2s ease;
+  }
+  .image-lightbox.is-open .lightbox-diagram { transform: scale(1); }
+  .image-lightbox .lightbox-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none !important;
+    max-height: calc(100vh - 7rem);
+    margin: 0 auto;
+  }
   @media (max-width: 45rem) {
     .image-lightbox { padding: 0.75rem; }
+    .image-lightbox .lightbox-diagram { padding: 0.75rem; }
   }
 </style>
 
 <script>
-  /* Click a post image to view it at full size over a faded backdrop; click again or press Esc to close. */
+  /* Click a post image or diagram to view it larger over a faded backdrop; click again or press Esc to close. */
   (function () {
     var overlay = null;
 
@@ -88,20 +110,34 @@ layout: default
       if (event.key === 'Escape') close();
     }
 
-    document.querySelectorAll('section.post img').forEach(function (img) {
-      if (img.closest('a')) return;
-      img.addEventListener('click', function () {
-        overlay = document.createElement('div');
-        overlay.className = 'image-lightbox';
+    function open(content) {
+      overlay = document.createElement('div');
+      overlay.className = 'image-lightbox';
+      overlay.appendChild(content);
+      overlay.addEventListener('click', close);
+      document.body.appendChild(overlay);
+      document.addEventListener('keydown', onKey);
+      requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+    }
+
+    document.querySelector('section.post').addEventListener('click', function (event) {
+      if (overlay) return;
+      var diagram = event.target.closest('.mermaid');
+      if (diagram && diagram.querySelector('svg')) {
+        /* Diagrams are inline SVG: clone them into a .mermaid wrapper so their styles still apply. */
+        var wrapper = document.createElement('div');
+        wrapper.className = 'mermaid lightbox-diagram';
+        wrapper.appendChild(diagram.querySelector('svg').cloneNode(true));
+        open(wrapper);
+        return;
+      }
+      var img = event.target.closest('img');
+      if (img && !img.closest('a')) {
         var large = document.createElement('img');
         large.src = img.currentSrc || img.src;
         large.alt = img.alt;
-        overlay.appendChild(large);
-        overlay.addEventListener('click', close);
-        document.body.appendChild(overlay);
-        document.addEventListener('keydown', onKey);
-        requestAnimationFrame(function () { overlay.classList.add('is-open'); });
-      });
+        open(large);
+      }
     });
   })();
 </script>

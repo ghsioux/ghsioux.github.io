@@ -3,7 +3,7 @@ layout: post
 title: A Practical Guide to Self-Improving Copilot Automations
 description: Build shared Copilot cloud automations that learn from real feedback, propose better prompts, tools, and triggers, and keep your team in control.
 comments: false
-tags: copilot copilot-app cloud-automations self-improving
+tags: copilot copilot-app cloud-automations repository-agents self-improving
 minute: 10
 toc: true
 toc_h_min: 2
