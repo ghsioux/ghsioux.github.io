@@ -2,7 +2,6 @@
 layout: post
 title: A Practical Guide to Self-Improving Copilot Automations
 description: Build shared Copilot cloud automations that learn from real feedback, propose better prompts, tools, and triggers, and keep your team in control.
-published: false
 comments: false
 tags: copilot copilot-app cloud-automations self-improving
 minute: 10
@@ -12,7 +11,7 @@ toc_h_max: 2
 mermaid: true
 ---
 
-Hey, ninjas! How have you been since our last adventure? The other day, while I was meditating under a waterfall, an old zen master told me: 
+Hey, ninjas! 🥷 How have you been since our last adventure? The other day, while I was meditating under a waterfall, an old zen master told me: 
 
 > "A blade sharpens itself only when it meets resistance."
 
@@ -28,7 +27,7 @@ There are plenty of missions you can give these agents. If you often find yourse
 
 For instance, here are the cloud automations for the repository I use for my demos:
 
-![The Automations page of my demo repository, listing five automation groups: Security alert remediation, Feature delivery and learning, Tech debt cleanup, Sentry bug fixing, and Confluence docs upkeep](/assets/images/2026-12-07-self-improving-copilot-automations/demo-repo-automations.png "Automation groups in my demo repository")
+![The Automations page of my demo repository, listing five automation groups: Security alert remediation, Feature delivery and learning, Tech debt cleanup, Sentry bug fixing, and Confluence docs upkeep](/assets/images/2026-12-08-self-improving-copilot-automations/demo-repo-automations.png "Automation groups in my demo repository")
 
 Before digging into the details of an automation, let's understand the self-improvement loop.
 
@@ -164,21 +163,21 @@ document.querySelectorAll('.code-header .copy-code-button').forEach(function (bu
 
 Copilot loads its built-in skills for creating automation groups and automations, then inspects the repository:
 
-![Copilot app session with the creation prompt, showing the automation-group-creator and automation-creator skills loaded before Copilot inspects the repository](/assets/images/2026-12-07-self-improving-copilot-automations/app-skills-loaded.png "Copilot loading its automation skills")
+![Copilot app session with the creation prompt, showing the automation-group-creator and automation-creator skills loaded before Copilot inspects the repository](/assets/images/2026-12-08-self-improving-copilot-automations/app-skills-loaded.png "Copilot loading its automation skills")
 
 Copilot then proposes a plan: the automations it wants to create and what each one will do. You can refine that plan with it, or approve it directly, and Copilot creates the automations for you.
 
-![Copilot app session confirming it created the Feature delivery and learning shared cloud group, with the Feature implementer and Instruction improver both paused](/assets/images/2026-12-07-self-improving-copilot-automations/app-group-created.png "Copilot creating the automation group")
+![Copilot app session confirming it created the Feature delivery and learning shared cloud group, with the Feature implementer and Instruction improver both paused](/assets/images/2026-12-08-self-improving-copilot-automations/app-group-created.png "Copilot creating the automation group")
 
 Want to see the whole conversation? A nice feature of the Copilot app is that you can export any session to a secret gist with the `/export-gist` command. [Here's a redacted gist of mine](https://gist.github.com/ghsioux/29f758969bcc66e4638e1879666e2780).
 
 In my repository, I can then access the automation group from the **Agents** tab, under **Automations**. Here is what the newly created group looks like:
 
-![The Feature delivery and learning group in the repository's Agents tab, with its description and two shared automations: Instruction improver and Feature implementer](/assets/images/2026-12-07-self-improving-copilot-automations/automation-group.png "The shared cloud automation group")
+![The Feature delivery and learning group in the repository's Agents tab, with its description and two shared automations: Instruction improver and Feature implementer](/assets/images/2026-12-08-self-improving-copilot-automations/automation-group.png "The shared cloud automation group")
 
 If I click on one of the automations, I can see more details, such as its prompt and its triggers. Each automation also has its own tools, model, and [AI credit limits](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations#controlling-costs-with-ai-credits-limits) in its configuration (feel free to click the `Edit` button to see all the available options):
 
-![The Feature implementer automation page, showing its Issue labeled trigger, its instructions, its tools, and its status](/assets/images/2026-12-07-self-improving-copilot-automations/feature-implementer.png "The feature implementer automation")
+![The Feature implementer automation page, showing its Issue labeled trigger, its instructions, its tools, and its status](/assets/images/2026-12-08-self-improving-copilot-automations/feature-implementer.png "The feature implementer automation")
 
 > 💡 No Copilot app access? You can also [create automations with Copilot](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations#creating-an-automation-with-copilot) from your repository's **Agents → Automations → Create automation → Create with agent**. Automations can also be created and managed from the Agents window in VS Code.
 
@@ -190,19 +189,19 @@ Imagine our repository is a supply application with a product catalog, and we wa
 
 For example, let's add the `ai:implement` label to this issue:
 
-![Issue #33, "Add alphabetical sorting to the product catalog", with its context and user story, and the ai:implement label applied](/assets/images/2026-12-07-self-improving-copilot-automations/feature-issue-ai-implement.png "Issue #33 with the ai:implement label")
+![Issue #33, "Add alphabetical sorting to the product catalog", with its context and user story, and the ai:implement label applied](/assets/images/2026-12-08-self-improving-copilot-automations/feature-issue-ai-implement.png "Issue #33 with the ai:implement label")
 
 Adding the label automatically triggered a run of the worker automation. We can follow that run from the group's **Runs** tab:
 
-![The group's Runs tab showing the Feature implementer running for issue #33, triggered by the Issue labeled event](/assets/images/2026-12-07-self-improving-copilot-automations/feature-automation-run.png "Worker automation run for issue #33")
+![The group's Runs tab showing the Feature implementer running for issue #33, triggered by the Issue labeled event](/assets/images/2026-12-08-self-improving-copilot-automations/feature-automation-run.png "Worker automation run for issue #33")
 
 Opening the run reveals its progress updates and the tools it uses as it works through the issue:
 
-![The Feature implementer run for issue #33, showing progress updates and the tools it used before opening a pull request](/assets/images/2026-12-07-self-improving-copilot-automations/feature-automation-run-details.png "Feature implementer run details")
+![The Feature implementer run for issue #33, showing progress updates and the tools it used before opening a pull request](/assets/images/2026-12-08-self-improving-copilot-automations/feature-automation-run-details.png "Feature implementer run details")
 
 After a few minutes, the run opened a pull request:
 
-![A pull request, "Add alphabetical sorting to the product catalog", opened by Copilot and awaiting human review](/assets/images/2026-12-07-self-improving-copilot-automations/feature-pull-request.png "Pull request opened by Copilot")
+![A pull request, "Add alphabetical sorting to the product catalog", opened by Copilot and awaiting human review](/assets/images/2026-12-08-self-improving-copilot-automations/feature-pull-request.png "Pull request opened by Copilot")
 
 So far, we've created the group and its automations, and watched the worker do its job: here, delivering a pull request in our repository.
 
@@ -210,27 +209,27 @@ So far, we've created the group and its automations, and watched the worker do i
 
 After labeling the two other issues and a few more runs, the feature implementer has opened all three pull requests. We now have several changes to review and gather feedback from:
 
-![Three pull requests opened by Copilot for the product catalog: a grid/list toggle, a clear-search button, and alphabetical sorting](/assets/images/2026-12-07-self-improving-copilot-automations/feature-pull-requests.png "The feature implementer's three pull requests")
+![Three pull requests opened by Copilot for the product catalog: a grid/list toggle, a clear-search button, and alphabetical sorting](/assets/images/2026-12-08-self-improving-copilot-automations/feature-pull-requests.png "The feature implementer's three pull requests")
 
 Now comes the part every maintainer recognizes: your team has expectations that weren't explicitly written anywhere, neither in the issue nor in the worker's prompt.
 
 In our case, these expectations show up as human PR review comments: missing keyboard navigation, a broken mobile layout, or poor dark-mode handling. Here are mine on one of the PRs:
 
-![Three human review comments requesting keyboard-only testing, dark-mode contrast and focus-ring checks, and a usability test at a 320px viewport](/assets/images/2026-12-07-self-improving-copilot-automations/review-comments.png "Human review comments on a feature PR")
+![Three human review comments requesting keyboard-only testing, dark-mode contrast and focus-ring checks, and a usability test at a 320px viewport](/assets/images/2026-12-08-self-improving-copilot-automations/review-comments.png "Human review comments on a feature PR")
 
 My colleagues and I left similar feedback on the other PRs. That human feedback is exactly what the instruction improver uses to improve the feature implementer.
 
 Here's a run of the instruction improver: it saved its assessment in the group's shared storage and submitted a proposal to update the worker's prompt for human review:
 
-![The Instruction improver run citing human review comments on three PRs and proposing a keyboard navigation testing requirement, pending human review](/assets/images/2026-12-07-self-improving-copilot-automations/review-learner-run.png "Instruction improver run")
+![The Instruction improver run citing human review comments on three PRs and proposing a keyboard navigation testing requirement, pending human review](/assets/images/2026-12-08-self-improving-copilot-automations/review-learner-run.png "Instruction improver run")
 
 The blue light bulb next to the feature implementer means a proposed improvement is ready for review:
 
-![The Feature delivery and learning group with a blue light bulb next to the Feature implementer and the tooltip "Review proposed improvement for Feature implementer"](/assets/images/2026-12-07-self-improving-copilot-automations/proposed-improvement-indicator.png "Proposed improvement indicator")
+![The Feature delivery and learning group with a blue light bulb next to the Feature implementer and the tooltip "Review proposed improvement for Feature implementer"](/assets/images/2026-12-08-self-improving-copilot-automations/proposed-improvement-indicator.png "Proposed improvement indicator")
 
 Open it to see the proposed changes to the worker's prompt:
 
-![The proposal diff on the Feature implementer prompt, adding focused keyboard navigation tests for interactive controls, with Dismiss and Apply buttons](/assets/images/2026-12-07-self-improving-copilot-automations/proposed-prompt-diff.png "Proposed prompt changes")
+![The proposal diff on the Feature implementer prompt, adding focused keyboard navigation tests for interactive controls, with Dismiss and Apply buttons](/assets/images/2026-12-08-self-improving-copilot-automations/proposed-prompt-diff.png "Proposed prompt changes")
 
 If you look at the prompt I used to create the group in [section 3.1](#31---creating-the-group-in-one-prompt), I asked the instruction improver to propose one focused improvement per run. Small, single-purpose changes are easier to review, and if one doesn't help, it's easy to spot and revert. This time, it chose keyboard navigation; the other feedback can be picked up in future runs.
 
@@ -242,21 +241,21 @@ Hold on, disciples of the dojo: this one deserves its own section. **Feedback do
 
 Take this automation group, for example:
 
-![The Confluence docs upkeep group with two shared automations: Human documentation feedback improver and Confluence documentation writer](/assets/images/2026-12-07-self-improving-copilot-automations/confluence-automation-group.png "The Confluence docs upkeep automation group")
+![The Confluence docs upkeep group with two shared automations: Human documentation feedback improver and Confluence documentation writer](/assets/images/2026-12-08-self-improving-copilot-automations/confluence-automation-group.png "The Confluence docs upkeep automation group")
 
 The Confluence documentation writer automation updates the documentation in Confluence when a pull request is merged, using the repository's [configured Atlassian MCP connection](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#example-atlassian).
 
 Below, you can see an example of the documentation updated by Copilot in Confluence, with a comment left by a user asking to split a long step into smaller sub-steps:
 
-![The Confluence page "OctoCAT Supply - Product and technical guide" with a human comment saying step 2 is too long and should be split into smaller sub-steps](/assets/images/2026-12-07-self-improving-copilot-automations/confluence-page-comment.png "A human comment on the Confluence page updated by Copilot")
+![The Confluence page "OctoCAT Supply - Product and technical guide" with a human comment saying step 2 is too long and should be split into smaller sub-steps](/assets/images/2026-12-08-self-improving-copilot-automations/confluence-page-comment.png "A human comment on the Confluence page updated by Copilot")
 
 The comments people leave on that updated documentation are what influence the improvement proposal. To read them, the improver, which runs weekly, also uses the Atlassian MCP server, as you can see in its tools:
 
-![The Human documentation feedback improver page, with a weekly schedule trigger and the atlassian-rovo-mcp tools in its tool list](/assets/images/2026-12-07-self-improving-copilot-automations/confluence-improver-tools.png "The improver automation with the Atlassian MCP server in its tools")
+![The Human documentation feedback improver page, with a weekly schedule trigger and the atlassian-rovo-mcp tools in its tool list](/assets/images/2026-12-08-self-improving-copilot-automations/confluence-improver-tools.png "The improver automation with the Atlassian MCP server in its tools")
 
 And here is the resulting proposal on the documentation writer, which turns that comment into a general rule: keep each step focused on one user action:
 
-![The Confluence documentation writer page with the improvement proposal "Keep affected usage steps focused on one action" and its prompt diff, adding an instruction to keep each numbered usage step focused on one user action](/assets/images/2026-12-07-self-improving-copilot-automations/confluence-proposal.png "The improvement proposal based on the Confluence comment")
+![The Confluence documentation writer page with the improvement proposal "Keep affected usage steps focused on one action" and its prompt diff, adding an instruction to keep each numbered usage step focused on one user action](/assets/images/2026-12-08-self-improving-copilot-automations/confluence-proposal.png "The improvement proposal based on the Confluence comment")
 
 More generally, anything Copilot can reach, through its built-in tools or MCP servers, can serve as feedback: support tickets, community discussions, chat threads, etc. It's up to you to give the automations access to those sources, and to tell Copilot which feedback to learn from when you create the automation group (e.g. in your prompt to the Copilot app).
 

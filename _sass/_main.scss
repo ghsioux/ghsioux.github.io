@@ -32,6 +32,12 @@ table th {
   padding: 0.3em;
   border: 0.5px solid;
 }
+@media screen and (max-width: 45rem) {
+  table td,
+  table th {
+    overflow-wrap: anywhere;
+  }
+}
 
 #theme-toggle {
 	opacity: 0.65;
